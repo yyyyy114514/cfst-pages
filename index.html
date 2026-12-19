@@ -837,7 +837,7 @@
           ? `地区: ${bestLatItem.region ? bestLatItem.region + ' ' : ''}${bestLatItem.colo || 'N/A'}`
           : '地区: --';
         document.getElementById('statCount').textContent = `${list.length} 个 / ${uniqueRegions.length} 地区`;
-        document.getElementById('statStackBreakdown').textContent = `0丢包 · ≥3MB/s · IPv4: ${v4Count} · IPv6: ${v6Count} · ≥${data.elite_speed_mbps || 10}MB/s: ${speedCount}`;
+        document.getElementById('statStackBreakdown').textContent = `0丢包 · ≥${data.min_speed_floor || 2}MB/s · IPv4: ${v4Count} · IPv6: ${v6Count} · ≥${data.elite_speed_mbps || 10}MB/s: ${speedCount}`;
         document.getElementById('statUpdatedAt').textContent = data.updated_at_display || '--';
         document.getElementById('statParams').textContent = `覆盖: ${uniqueRegions.join(' · ') || '--'}`;
 
