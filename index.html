@@ -346,7 +346,7 @@
 
     <section class="card">
       <div class="card-header">
-        <div class="card-title">EdgeTunnel 分类订阅直链 (`ADDAPI` / `ADDCSV`) 与一键复制</div>
+        <div class="card-title">开放静态 API 与 EdgeTunnel 分类订阅直链 (免后端 · 每 10 分钟更新)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-primary btn-sm" onclick="copyAllEdgeTunnel()">复制当前筛选 ADD 节点行</button>
           <button class="btn btn-sm" onclick="copyAllPureIps()">复制当前筛选纯 IP</button>
@@ -356,34 +356,100 @@
       <div class="api-grid">
         <div class="api-item">
           <div class="api-item-top">
-            <div><span class="api-tag">全量真测速 ADDAPI (推荐)</span></div>
-            <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi.txt', '已复制全量真测速 ADDAPI 链接')">复制</button>
+            <div>
+              <div class="api-tag">纯 IP 列表 API (text/plain)</div>
+              <div class="api-desc">每行一个纯 IP，无端口无备注</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <a class="btn btn-sm" href="./ips.txt" target="_blank" rel="noopener">打开</a>
+              <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'ips.txt', '已复制纯 IP 列表 API 链接')">复制</button>
+            </div>
+          </div>
+          <div id="urlIps" class="url-box">--</div>
+        </div>
+
+        <div class="api-item">
+          <div class="api-item-top">
+            <div>
+              <div class="api-tag">全量真测速 ADDAPI (推荐)</div>
+              <div class="api-desc">双栈 IP:443#地区-速度-延迟</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <a class="btn btn-sm" href="./addressesapi.txt" target="_blank" rel="noopener">打开</a>
+              <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi.txt', '已复制全量真测速 ADDAPI 链接')">复制</button>
+            </div>
           </div>
           <div id="urlAll" class="url-box">--</div>
         </div>
 
         <div class="api-item">
           <div class="api-item-top">
-            <div><span class="api-tag">极速精选 ≥10MB/s ADDAPI</span></div>
-            <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi_fast.txt', '已复制极速精选 ADDAPI 链接')">复制</button>
+            <div>
+              <div class="api-tag">极速精选 >=10MB/s ADDAPI</div>
+              <div class="api-desc">仅保留 >=10MB/s 高速节点</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <a class="btn btn-sm" href="./addressesapi_fast.txt" target="_blank" rel="noopener">打开</a>
+              <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi_fast.txt', '已复制极速精选 ADDAPI 链接')">复制</button>
+            </div>
           </div>
           <div id="urlFast" class="url-box">--</div>
         </div>
 
         <div class="api-item">
           <div class="api-item-top">
-            <div><span class="api-tag">纯 IPv4 ADDAPI</span></div>
-            <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi_v4.txt', '已复制纯 IPv4 ADDAPI 链接')">复制</button>
+            <div>
+              <div class="api-tag">纯 IPv4 ADDAPI</div>
+              <div class="api-desc">仅 IPv4 节点 (IP:443#备注)</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <a class="btn btn-sm" href="./addressesapi_v4.txt" target="_blank" rel="noopener">打开</a>
+              <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi_v4.txt', '已复制纯 IPv4 ADDAPI 链接')">复制</button>
+            </div>
           </div>
           <div id="urlV4" class="url-box">--</div>
         </div>
 
         <div class="api-item">
           <div class="api-item-top">
-            <div><span class="api-tag">纯 IPv6 ADDAPI</span></div>
-            <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi_v6.txt', '已复制纯 IPv6 ADDAPI 链接')">复制</button>
+            <div>
+              <div class="api-tag">纯 IPv6 ADDAPI</div>
+              <div class="api-desc">仅 IPv6 节点 ([IPv6]:443#备注)</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <a class="btn btn-sm" href="./addressesapi_v6.txt" target="_blank" rel="noopener">打开</a>
+              <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'addressesapi_v6.txt', '已复制纯 IPv6 ADDAPI 链接')">复制</button>
+            </div>
           </div>
           <div id="urlV6" class="url-box">--</div>
+        </div>
+
+        <div class="api-item">
+          <div class="api-item-top">
+            <div>
+              <div class="api-tag">标准测速表 CSV / ADDCSV</div>
+              <div class="api-desc">CFST 原生 CSV 表头与实测列</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <a class="btn btn-sm" href="./result.csv" target="_blank" rel="noopener">打开</a>
+              <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'result.csv', '已复制标准测速表 CSV API 链接')">复制</button>
+            </div>
+          </div>
+          <div id="urlCsv" class="url-box">--</div>
+        </div>
+
+        <div class="api-item">
+          <div class="api-item-top">
+            <div>
+              <div class="api-tag">完整结构化 JSON API</div>
+              <div class="api-desc">含节点明细、地区统计与历史趋势</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <a class="btn btn-sm" href="./data.json" target="_blank" rel="noopener">打开</a>
+              <button class="btn btn-sm" onclick="copyText(getBaseUrl() + 'data.json', '已复制完整结构化 JSON API 链接')">复制</button>
+            </div>
+          </div>
+          <div id="urlJson" class="url-box">--</div>
         </div>
       </div>
 
@@ -743,10 +809,13 @@
     async function loadData(manual) {
       try {
         const base = getBaseUrl();
+        document.getElementById('urlIps').textContent = base + 'ips.txt';
         document.getElementById('urlAll').textContent = base + 'addressesapi.txt';
         document.getElementById('urlFast').textContent = base + 'addressesapi_fast.txt';
         document.getElementById('urlV4').textContent = base + 'addressesapi_v4.txt';
         document.getElementById('urlV6').textContent = base + 'addressesapi_v6.txt';
+        document.getElementById('urlCsv').textContent = base + 'result.csv';
+        document.getElementById('urlJson').textContent = base + 'data.json';
 
         const resp = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
